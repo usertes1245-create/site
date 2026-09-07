@@ -166,11 +166,18 @@ document.querySelector('.qr-slide-content').addEventListener('touchmove', functi
   e.preventDefault();
 }, { passive: false });
 
-function switchTab(index) {
+function switchTab(index, direction) {
   currentTab = index;
   const tabs = document.querySelectorAll('.tab');
   const sections = document.querySelectorAll('.section');
-  
+
+  sections.forEach((section, i) => {
+    section.classList.remove('slide-in-left', 'slide-in-right');
+    if (i === index) {
+      section.classList.add(direction === 'right' ? 'slide-in-left' : 'slide-in-right');
+    }
+  });
+
   tabs.forEach((tab, i) => {
     tab.classList.toggle('active', i === index);
     sections[i].classList.toggle('active', i === index);
@@ -185,6 +192,63 @@ function switchTab(index) {
     document.getElementById('sendDetailsBtn').classList.remove('hidden');
   }
 }
+
+// ===== Свайп между вкладками "Документ" и "Реквизиты" =====
+(function() {
+  const contentEl = document.querySelector('.content');
+  if (!contentEl) return;
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchCurrentX = 0;
+  let isHorizontalSwipe = false;
+  let swipeDecided = false;
+
+  contentEl.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchCurrentX = touchStartX;
+    isHorizontalSwipe = false;
+    swipeDecided = false;
+  }, { passive: true });
+
+  contentEl.addEventListener('touchmove', function(e) {
+    touchCurrentX = e.touches[0].clientX;
+    const diffX = touchCurrentX - touchStartX;
+    const diffY = e.touches[0].clientY - touchStartY;
+
+    if (!swipeDecided) {
+      // Определяем, что это горизонтальный свайп, а не вертикальный скролл
+      if (Math.abs(diffX) > 12 || Math.abs(diffY) > 12) {
+        isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY);
+        swipeDecided = true;
+      }
+    }
+
+    // Не даём свайпнуть за пределы крайних вкладок (нет резинового эффекта)
+    if (isHorizontalSwipe) {
+      if ((currentTab === 0 && diffX < 0) || (currentTab === 1 && diffX > 0)) {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+
+  contentEl.addEventListener('touchend', function() {
+    if (!isHorizontalSwipe) return;
+
+    const diffX = touchCurrentX - touchStartX;
+    const threshold = 50;
+
+    if (diffX < -threshold && currentTab === 0) {
+      switchTab(1, 'left');
+    } else if (diffX > threshold && currentTab === 1) {
+      switchTab(0, 'right');
+    }
+
+    isHorizontalSwipe = false;
+    swipeDecided = false;
+  }, { passive: true });
+})();
 
 const imageInput = document.getElementById('imageInput');
 const idImage = document.getElementById('idImage');
