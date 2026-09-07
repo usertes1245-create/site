@@ -297,6 +297,35 @@ fields.forEach(id => {
   }
 });
 
+// ===== Режим редактирования реквизитов =====
+let isEditMode = false;
+
+function toggleEditMode() {
+  isEditMode = !isEditMode;
+
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.readOnly = !isEditMode;
+    }
+  });
+
+  const detailsSection = document.getElementById('detailsSection');
+  detailsSection.classList.toggle('edit-mode', isEditMode);
+
+  const menuItem = document.getElementById('editModeItem');
+  menuItem.textContent = isEditMode ? 'Завершить редактирование' : 'Редактировать реквизиты';
+
+  document.getElementById('dropdownMenu').classList.remove('show');
+
+  // Если включили редактирование - сразу переключаемся на вкладку "Реквизиты" и фокусируемся на первом поле
+  if (isEditMode) {
+    switchTab(1);
+    const firstField = document.getElementById(fields[0]);
+    if (firstField) firstField.focus();
+  }
+}
+
 function copyToClipboard(fieldId) {
   const field = document.getElementById(fieldId);
   field.select();
