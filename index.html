@@ -32,6 +32,7 @@
     <div class="menu-btn" onclick="toggleMenu()">⋯</div>
     <div class="dropdown-menu" id="dropdownMenu">
       <div class="dropdown-item" onclick="resetPhoto()">Сбросить фото</div>
+      <div class="dropdown-item" id="editModeItem" onclick="toggleEditMode()">Редактировать реквизиты</div>
     </div>
   </div>
 
@@ -71,7 +72,7 @@
       <div class="field">
         <label>ФИО</label>
         <div class="field-container">
-          <input type="text" id="fullnameField">
+          <input type="text" id="fullnameField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('fullnameField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -84,7 +85,7 @@
       <div class="field">
         <label>ИИН</label>
         <div class="field-container">
-          <input type="text" id="iinField">
+          <input type="text" id="iinField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('iinField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -97,7 +98,7 @@
       <div class="field">
         <label>Дата рождения</label>
         <div class="field-container">
-          <input type="text" id="dobField">
+          <input type="text" id="dobField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('dobField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -110,7 +111,7 @@
       <div class="field">
         <label>Номер документа</label>
         <div class="field-container">
-          <input type="text" id="passportField">
+          <input type="text" id="passportField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('passportField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -123,7 +124,7 @@
       <div class="field">
         <label>Дата выдачи</label>
         <div class="field-container">
-          <input type="text" id="issueField">
+          <input type="text" id="issueField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('issueField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -136,7 +137,7 @@
       <div class="field">
         <label>Срок действия</label>
         <div class="field-container">
-          <input type="text" id="expiryField">
+          <input type="text" id="expiryField" readonly>
           <button class="copy-btn" onclick="copyToClipboard('expiryField')">
             <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
