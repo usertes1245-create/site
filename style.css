@@ -130,6 +130,24 @@ body {
   display: block;
 }
 
+.section.active.slide-in-left {
+  animation: slideInLeft 0.22s ease-out;
+}
+
+.section.active.slide-in-right {
+  animation: slideInRight 0.22s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
 #imageInput {
   display: block;
   margin-bottom: 16px;
