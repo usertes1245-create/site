@@ -201,6 +201,23 @@ body {
   outline: none;
 }
 
+/* Режим редактирования реквизитов */
+#detailsSection.edit-mode .field-container {
+  border-bottom: 1px solid #1976d2;
+  background-color: #f4f8fd;
+  border-radius: 6px 6px 0 0;
+  padding-left: 8px;
+  padding-right: 4px;
+}
+
+#detailsSection.edit-mode .field input {
+  color: #000;
+}
+
+#detailsSection.edit-mode .field input:not([readonly]) {
+  caret-color: #1976d2;
+}
+
 .copy-btn {
   background: none;
   border: none;
