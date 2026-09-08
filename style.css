@@ -379,3 +379,19 @@ body {
 .hidden {
   display: none;
 }
+/* Запрет выделения текста */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Но поля ввода должны оставаться редактируемыми */
+input, textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
