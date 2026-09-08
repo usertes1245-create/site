@@ -365,3 +365,23 @@ function formatDate() {
 document.addEventListener('DOMContentLoaded', function() {
   switchTab(0); // Активируем первую вкладку
 });
+// ===== Полный запрет выделения текста в полях реквизитов =====
+document.querySelectorAll('.field input').forEach(input => {
+  input.addEventListener('touchstart', function(e) {
+    if (this.readOnly) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  input.addEventListener('selectstart', function(e) {
+    if (this.readOnly) {
+      e.preventDefault();
+    }
+  });
+
+  input.addEventListener('contextmenu', function(e) {
+    if (this.readOnly) {
+      e.preventDefault();
+    }
+  });
+});
