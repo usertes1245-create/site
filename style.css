@@ -12,6 +12,10 @@
   background-color: transparent !important;
   -webkit-tap-highlight-color: transparent !important;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   font-family: 'Roboto', sans-serif;
   background-color: #ffffff;
